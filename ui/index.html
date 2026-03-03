@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Employee Directory</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <button class="btn btn-primary">
+        <span class="icon">＋</span>
+        Add Employee
+      </button>
+
+      <div class="searchbox">
+        <span class="search-icon">⌕</span>
+        <input id="q" type="text" placeholder="Search..." />
+      </div>
+
+      <div class="spacer"></div>
+
+      <button class="btn btn-ghost" title="Import">☁ Import</button>
+      <button class="btn btn-ghost" title="Export">☁ Export ▾</button>
+      <button id="openFilters" class="btn btn-ghost" title="Filter">⛭ Filter</button>
+    </header>
+
+    <section class="card">
+      <div class="table-wrap">
+        <table class="table" id="tbl">
+          <thead>
+            <tr id="thead"></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+
+      <footer class="footer">
+        <div class="left">
+          <span class="muted">Results:</span>
+          <select id="pageSize">
+            <option value="10">1-10</option>
+            <option value="20">1-20</option>
+            <option value="50" selected>1-50</option>
+            <option value="100">1-100</option>
+          </select>
+          <span class="muted" id="rangeText">0-0 of 0</span>
+
+          <label class="check">
+            <input id="includeTerminated" type="checkbox" />
+            <span>Include terminated employees</span>
+          </label>
+        </div>
+
+        <div class="right">
+          <button class="btn btn-ghost" id="prev">Prev</button>
+          <div id="pages" class="pages"></div>
+          <button class="btn btn-ghost" id="next">Next</button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <!-- Filters drawer -->
+  <div id="overlay" class="overlay hidden"></div>
+  <aside id="drawer" class="drawer hidden">
+    <div class="drawer-head">
+      <h2>Filters</h2>
+      <button id="closeFilters" class="btn btn-ghost">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="section">
+        <div class="label">STATUS</div>
+        <label class="check"><input class="st" type="checkbox" value="Active" checked /> <span class="st-active">Active</span></label>
+        <label class="check"><input class="st" type="checkbox" value="Not started" checked /> <span class="st-notstarted">Not started</span></label>
+        <label class="check"><input class="st" type="checkbox" value="Terminated" /> <span class="st-terminated">Terminated</span></label>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="section">
+  <div class="label">LOCATIONS</div>
+  <div class="dd" data-key="locations">
+    <button type="button" class="dd-btn" id="dd-locations">
+      <span class="dd-text">Locations</span>
+      <span class="dd-caret">▾</span>
+    </button>
+    <div class="dd-menu" id="menu-locations"></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="label">COMPANIES</div>
+  <div class="dd" data-key="companies">
+    <button type="button" class="dd-btn" id="dd-companies">
+      <span class="dd-text">Companies</span>
+      <span class="dd-caret">▾</span>
+    </button>
+    <div class="dd-menu" id="menu-companies"></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="label">DEPARTMENTS</div>
+  <div class="dd" data-key="departments">
+    <button type="button" class="dd-btn" id="dd-departments">
+      <span class="dd-text">Departments</span>
+      <span class="dd-caret">▾</span>
+    </button>
+    <div class="dd-menu" id="menu-departments"></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="label">POSITIONS</div>
+  <div class="dd" data-key="positions">
+    <button type="button" class="dd-btn" id="dd-positions">
+      <span class="dd-text">Positions</span>
+      <span class="dd-caret">▾</span>
+    </button>
+    <div class="dd-menu" id="menu-positions"></div>
+  </div>
+</div>
+    <div class="drawer-foot">
+      <button id="clearFilters" class="btn btn-ghost">Clear</button>
+      <button id="applyFilters" class="btn btn-primary">Apply</button>
+    </div>
+  </aside>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
